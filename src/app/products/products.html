@@ -1,0 +1,44 @@
+<h2>Products</h2>
+
+<div class="search-container">
+  <input
+    [formControl]="searchControl"
+    type="text"
+    placeholder="Search products..."
+    class="search-input"
+  />
+  <input
+    [formControl]="categoryControl"
+    type="text"
+    placeholder="Filter by category..."
+    class="search-input"
+  />
+</div>
+
+<div *ngIf="loading | async" class="loading">Loading...</div>
+
+<div class="products-container">
+  <div class="product-card" *ngFor="let product of products | async">
+    <a class="product-link" [routerLink]="['/products', product.id]">
+      <h3>{{ product.name }}</h3>
+      <p>Category: {{ product.category }}</p>
+    </a>
+  </div>
+</div>
+
+<div class="add-form">
+  <h3>Add New Product</h3>
+  <input
+    [value]="newProductName()"
+    (input)="newProductName.set($any($event.target).value)"
+    placeholder="Product name"
+    class="form-input"
+  />
+  <input
+    [value]="newProductCategory()"
+    (input)="newProductCategory.set($any($event.target).value)"
+    placeholder="Category"
+    class="form-input"
+  />
+  <button (click)="addProduct()" class="add-btn">Add</button>
+</div>

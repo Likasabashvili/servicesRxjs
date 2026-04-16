@@ -1,0 +1,6 @@
+<div class="details-container" *ngIf="product | async as product">
+  <h2>{{ product.name }}</h2>
+  <p>Category: {{ product.category }}</p>
+
+  <a routerLink="/products" class="back-btn">← Back</a>
+</div>
